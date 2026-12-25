@@ -105,10 +105,9 @@ export class GeneralSettingsTab extends PluginSettingTab {
 		if (this.saveTimer !== null) {
 			window.clearTimeout(this.saveTimer);
 		}
-		this.saveTimer = window.setTimeout(async () => {
+		this.saveTimer = window.setTimeout(() => {
 			this.saveTimer = null;
-			await this.plugin.saveSettings();
-			afterSave?.();
+			void this.flushSave(afterSave);
 		}, 250);
 	}
 
@@ -243,7 +242,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 		const addIcon = addBtn.createSpan({ cls: "style-text-btn-icon" });
 		setIcon(addIcon, "plus");
 		addBtn.createSpan({ text: "Add Style" });
-		addBtn.addEventListener("click", async () => {
+		addBtn.addEventListener("click", () => {
 			if (this.cssCollapsed) {
 				this.cssCollapsed = false;
 				card.removeClass("is-collapsed");
@@ -261,8 +260,8 @@ export class GeneralSettingsTab extends PluginSettingTab {
 			};
 			this.plugin.settings.styles.push(newStyle);
 			this.plugin.registerStyleCommand(newStyle);
-			await this.flushSave();
 			this.renderCssList();
+			void this.flushSave();
 		});
 
 		const body = card.createDiv({ cls: "style-text-card-body" });
@@ -361,10 +360,10 @@ export class GeneralSettingsTab extends PluginSettingTab {
 			toggle
 				.setValue(style.contextMenu)
 				.setTooltip(style.contextMenu ? "Disable in context menu" : "Enable in context menu")
-				.onChange(async (value) => {
+				.onChange((value) => {
 					style.contextMenu = value;
 					toggle.setTooltip(value ? "Disable in context menu" : "Enable in context menu");
-					await this.flushSave();
+					void this.flushSave();
 				});
 
 			// Delete button
@@ -373,11 +372,11 @@ export class GeneralSettingsTab extends PluginSettingTab {
 				attr: { type: "button", "aria-label": "Delete style", title: "Delete style" },
 			});
 			setIcon(deleteBtn, "trash-2");
-			deleteBtn.addEventListener("click", async () => {
+			deleteBtn.addEventListener("click", () => {
 				this.plugin.settings.styles.splice(index, 1);
 				this.plugin.unregisterPluginCommand(style.id);
-				await this.flushSave();
 				this.renderCssList();
+				void this.flushSave();
 			});
 
 			this.attachDragHandlers(row, handle, "css", index);
@@ -423,7 +422,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 		const addIcon = addBtn.createSpan({ cls: "style-text-btn-icon" });
 		setIcon(addIcon, "plus");
 		addBtn.createSpan({ text: "Add Callout" });
-		addBtn.addEventListener("click", async () => {
+		addBtn.addEventListener("click", () => {
 			if (this.calloutsCollapsed) {
 				this.calloutsCollapsed = false;
 				card.removeClass("is-collapsed");
@@ -444,8 +443,8 @@ export class GeneralSettingsTab extends PluginSettingTab {
 			};
 			this.plugin.settings.callouts.push(newCallout);
 			this.plugin.registerCalloutCommand(newCallout);
-			await this.flushSave();
 			this.renderCalloutList();
+			void this.flushSave();
 		});
 
 		const body = card.createDiv({ cls: "style-text-card-body" });
@@ -543,10 +542,10 @@ export class GeneralSettingsTab extends PluginSettingTab {
 			toggle
 				.setValue(callout.contextMenu)
 				.setTooltip(callout.contextMenu ? "Disable in context menu" : "Enable in context menu")
-				.onChange(async (value) => {
+				.onChange((value) => {
 					callout.contextMenu = value;
 					toggle.setTooltip(value ? "Disable in context menu" : "Enable in context menu");
-					await this.flushSave();
+					void this.flushSave();
 				});
 
 			const deleteBtn = actionsWrap.createEl("button", {
@@ -554,11 +553,11 @@ export class GeneralSettingsTab extends PluginSettingTab {
 				attr: { type: "button", "aria-label": "Delete callout", title: "Delete callout" },
 			});
 			setIcon(deleteBtn, "trash-2");
-			deleteBtn.addEventListener("click", async () => {
+			deleteBtn.addEventListener("click", () => {
 				this.plugin.settings.callouts.splice(index, 1);
 				this.plugin.unregisterPluginCommand(callout.id);
-				await this.flushSave();
 				this.renderCalloutList();
+				void this.flushSave();
 			});
 
 			// Bottom line (left-aligned): 1st line as title + Title input + Editable syntax box
@@ -607,7 +606,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 				void this.flushSave(() => this.plugin.registerCalloutCommand(callout));
 			});
 
-			typeSelect.addEventListener("change", async () => {
+			typeSelect.addEventListener("change", () => {
 				const selected = typeSelect.value;
 				if (selected === CUSTOM_CALLOUT_TYPE) {
 					callout.calloutType = CUSTOM_CALLOUT_TYPE;
@@ -618,7 +617,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 						callout.customSyntax = `> [!custom]${foldSuffix}`;
 					}
 					syncVisualsFromModel();
-					await this.flushSave(() => this.plugin.registerCalloutCommand(callout));
+					void this.flushSave(() => this.plugin.registerCalloutCommand(callout));
 					syntaxInput.focus();
 					const start = syntaxInput.value.indexOf("[!") + 2;
 					const end = syntaxInput.value.indexOf("]");
@@ -631,11 +630,11 @@ export class GeneralSettingsTab extends PluginSettingTab {
 					callout.name = `Callout ${getCalloutLabelForType(selected)}`;
 					nameInput.value = callout.name;
 					syncVisualsFromModel();
-					await this.flushSave(() => this.plugin.registerCalloutCommand(callout));
+					void this.flushSave(() => this.plugin.registerCalloutCommand(callout));
 				}
 			});
 
-			foldSelect.addEventListener("change", async () => {
+			foldSelect.addEventListener("change", () => {
 				callout.fold = foldSelect.value as CalloutFold;
 				if (callout.calloutType === CUSTOM_CALLOUT_TYPE && callout.customSyntax.trim()) {
 					const foldSuffix = getCalloutFoldSuffix(callout.fold);
@@ -645,17 +644,17 @@ export class GeneralSettingsTab extends PluginSettingTab {
 					);
 				}
 				syncVisualsFromModel();
-				await this.flushSave();
+				void this.flushSave();
 			});
 
-			firstLineCb.addEventListener("change", async () => {
+			firstLineCb.addEventListener("change", () => {
 				callout.firstLineAsTitle = firstLineCb.checked;
 				titleInput.disabled = callout.firstLineAsTitle;
 				titleInput.placeholder = callout.firstLineAsTitle
 					? "Uses 1st selected line"
 					: "Optional fixed title...";
 				syncVisualsFromModel();
-				await this.flushSave();
+				void this.flushSave();
 			});
 
 			titleInput.addEventListener("input", () => {
@@ -762,7 +761,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 			rowEl.removeClass("drop-before", "drop-after");
 		});
 
-		rowEl.addEventListener("drop", async (event: DragEvent) => {
+		rowEl.addEventListener("drop", (event: DragEvent) => {
 			if (this.dragState.kind !== kind) return;
 			event.preventDefault();
 			const rect = rowEl.getBoundingClientRect();
@@ -777,13 +776,13 @@ export class GeneralSettingsTab extends PluginSettingTab {
 			if (kind === "css") {
 				const [moved] = this.plugin.settings.styles.splice(from, 1);
 				this.plugin.settings.styles.splice(to, 0, moved);
-				await this.flushSave();
 				this.renderCssList();
+				void this.flushSave();
 			} else {
 				const [moved] = this.plugin.settings.callouts.splice(from, 1);
 				this.plugin.settings.callouts.splice(to, 0, moved);
-				await this.flushSave();
 				this.renderCalloutList();
+				void this.flushSave();
 			}
 		});
 	}

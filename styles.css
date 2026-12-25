@@ -14,8 +14,8 @@
 	margin-top: 18px;
 }
 
-.style-text-hidden {
-	display: none !important;
+.style-text-settings .style-text-hidden {
+	display: none;
 }
 
 /* Header */
@@ -487,8 +487,8 @@
 	z-index: 1;
 }
 
-.style-text-select-with-dot {
-	padding-left: 26px !important;
+.style-text-type-wrap select.dropdown.style-text-select-with-dot {
+	padding-left: 26px;
 }
 
 .style-text-callout-actions {

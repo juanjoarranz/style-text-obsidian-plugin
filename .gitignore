@@ -18,6 +18,10 @@ main.js
 # obsidian
 data.json
 
+# Exclude .agents
+.agents
+
+
 # Exclude macOS Finder (System Explorer) View States
 .DS_Store
 TRUCOS y NOTAS.txt

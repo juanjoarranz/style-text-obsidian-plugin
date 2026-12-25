@@ -1,9 +1,9 @@
 {
 	"id": "style-text",
 	"name": "Style Text",
-	"version": "0.1.0",
-	"minAppVersion": "0.1.0",
-	"description": "Apply custom CSS styles to selected text in your Obsidian Notes.",
+	"version": "1.0.0",
+	"minAppVersion": "1.4.0",
+	"description": "Apply custom CSS styles and quick callouts to selected text in your Obsidian notes.",
 	"author": "Juanjo Arranz",
 	"authorUrl": "https://github.com/juanjoarranz",
 	"fundingUrl": "https://ko-fi.com/F1F6H4TAR",

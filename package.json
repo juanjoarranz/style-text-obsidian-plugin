@@ -1,6 +1,6 @@
 {
 	"name": "style-text",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"description": "Apply custom CSS styles and quick callouts to selected text in your notes.",
 	"main": "main.js",
 	"scripts": {

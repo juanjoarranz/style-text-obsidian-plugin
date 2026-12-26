@@ -212,7 +212,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 		const headerLeft = header.createDiv({ cls: "style-text-card-header-left" });
 
 		const collapseBtn = headerLeft.createEl("button", {
-			cls: "style-text-collapse-btn",
+			cls: "clickable-icon style-text-collapse-btn",
 			attr: { type: "button", "aria-label": "Toggle Text Styles section", title: "Collapse / expand section" },
 		});
 		setIcon(collapseBtn, "chevron-down");
@@ -368,7 +368,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 
 			// Delete button
 			const deleteBtn = row.createEl("button", {
-				cls: "style-text-icon-btn style-text-delete-btn",
+				cls: "clickable-icon style-text-icon-btn style-text-delete-btn",
 				attr: { type: "button", "aria-label": "Delete style", title: "Delete style" },
 			});
 			setIcon(deleteBtn, "trash-2");
@@ -394,7 +394,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 		const headerLeft = header.createDiv({ cls: "style-text-card-header-left" });
 
 		const collapseBtn = headerLeft.createEl("button", {
-			cls: "style-text-collapse-btn",
+			cls: "clickable-icon style-text-collapse-btn",
 			attr: { type: "button", "aria-label": "Toggle Callouts section", title: "Collapse / expand section" },
 		});
 		setIcon(collapseBtn, "chevron-down");
@@ -549,7 +549,7 @@ export class GeneralSettingsTab extends PluginSettingTab {
 				});
 
 			const deleteBtn = actionsWrap.createEl("button", {
-				cls: "style-text-icon-btn style-text-delete-btn",
+				cls: "clickable-icon style-text-icon-btn style-text-delete-btn",
 				attr: { type: "button", "aria-label": "Delete callout", title: "Delete callout" },
 			});
 			setIcon(deleteBtn, "trash-2");

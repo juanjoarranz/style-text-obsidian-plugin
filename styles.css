@@ -71,7 +71,7 @@
 	border: 1px solid var(--background-modifier-border);
 }
 
-.style-text-tab-btn {
+.style-text-settings button.style-text-tab-btn {
 	display: inline-flex;
 	align-items: center;
 	gap: 6px;
@@ -88,17 +88,17 @@
 	transition: background-color 0.14s ease, color 0.14s ease;
 }
 
-.style-text-tab-btn:hover {
+.style-text-settings button.style-text-tab-btn:hover {
 	color: var(--text-normal);
 	background: var(--background-modifier-hover);
 }
 
-.style-text-tab-btn.is-active {
+.style-text-settings button.style-text-tab-btn.is-active {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 }
 
-.style-text-tab-btn.is-active:hover {
+.style-text-settings button.style-text-tab-btn.is-active:hover {
 	background: var(--interactive-accent);
 	color: var(--text-on-accent);
 }
@@ -153,12 +153,13 @@
 	flex: 1;
 }
 
-.style-text-collapse-btn {
+.style-text-settings button.clickable-icon.style-text-collapse-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	width: 24px;
-	height: 24px;
+	width: 26px;
+	height: 26px;
+	min-width: 26px;
 	margin-top: 1px;
 	padding: 0;
 	border: none;
@@ -171,18 +172,22 @@
 	transition: background-color 0.14s ease, color 0.14s ease, transform 0.16s ease;
 }
 
-.style-text-collapse-btn:hover {
+.style-text-settings button.clickable-icon.style-text-collapse-btn:hover {
 	color: var(--text-normal);
 	background: var(--background-primary);
 }
 
-.style-text-collapse-btn svg {
-	width: 15px;
-	height: 15px;
+.style-text-settings button.clickable-icon.style-text-collapse-btn svg {
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	min-height: 16px;
+	flex-shrink: 0;
+	display: block;
 	transition: transform 0.16s ease;
 }
 
-.style-text-card.is-collapsed .style-text-collapse-btn svg {
+.style-text-card.is-collapsed button.clickable-icon.style-text-collapse-btn svg {
 	transform: rotate(-90deg);
 }
 
@@ -417,12 +422,13 @@
 }
 
 /* Icon buttons */
-.style-text-icon-btn {
+.style-text-settings button.clickable-icon.style-text-icon-btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
 	width: 30px;
 	height: 30px;
+	min-width: 30px;
 	padding: 0;
 	border: none;
 	border-radius: 6px;
@@ -430,15 +436,20 @@
 	box-shadow: none;
 	color: var(--text-muted);
 	cursor: pointer;
+	flex-shrink: 0;
 	transition: color 0.15s ease, background-color 0.15s ease;
 }
 
-.style-text-icon-btn svg {
-	width: 15px;
-	height: 15px;
+.style-text-settings button.clickable-icon.style-text-icon-btn svg {
+	width: 16px;
+	height: 16px;
+	min-width: 16px;
+	min-height: 16px;
+	flex-shrink: 0;
+	display: block;
 }
 
-.style-text-delete-btn:hover {
+.style-text-settings button.clickable-icon.style-text-delete-btn:hover {
 	color: var(--text-error);
 	background: rgba(var(--color-red-rgb, 233, 49, 71), 0.14);
 }

@@ -1,7 +1,7 @@
 {
 	"id": "style-text",
 	"name": "Style Text",
-	"version": "1.0.1",
+	"version": "1.0.2",
 	"minAppVersion": "1.7.2",
 	"description": "Apply custom CSS styles and quick callouts to selected text in your notes.",
 	"author": "Juanjo Arranz",
